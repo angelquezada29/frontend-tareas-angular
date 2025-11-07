@@ -15,4 +15,8 @@ export const routes: Routes = [
         path: 'tareas/listar-tareas',
         loadChildren: () => import('./listar-tareas/listar-tareas-module').then(m => m.ListarTareasModule)
     },
+    {
+        path: 'tareas/eliminar-una-tarea',
+        loadChildren: () => import('./eliminar-una-tarea/eliminar-una-tarea-module').then(m => m.EliminarUnaTareaModule)
+    },
 ];

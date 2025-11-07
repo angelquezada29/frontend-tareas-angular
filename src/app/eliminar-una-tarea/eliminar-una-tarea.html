@@ -1,0 +1,50 @@
+<div class="container">
+    <!-- Content here -->
+    <p class="h3">Eliminar una tarea</p>
+
+    <form [formGroup]="formularioBuscarTarea" (ngSubmit)="eliminarUnaTarea()">
+        <div>
+            <p class="h4">Buscar una tarea</p>
+        </div>
+
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">Titulo</label>
+            <input type="text" class="form-control" id="exampleFormControlInput1"
+                placeholder="Nombre del titulo de la tarea" formControlName="titulo">
+        </div>
+        <div class="mb-3">
+            <label for="exampleFormControlTextarea1" class="form-label">Observaciones - no esta</label>
+            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" [disabled]="true"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-secondary" (click)="obtenerUnaTarea()">Buscar</button>
+
+
+        <div>
+            <p class="h4">Tarea encontrada</p>
+        </div>
+
+        <div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">#ID</th>
+                        <th scope="col">Titulo</th>
+                        <th scope="col">Completado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">{{ unaTarea.id }}</th>
+                        <td>{{ unaTarea.titulo }}</td>
+                        <td>{{ unaTarea.completado }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <button type="submit" class="btn btn-primary" [disabled]="btnEliminarEstado">Eliminar</button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="cancelarTarea()">Cancelar</button>
+    </form>
+</div>

@@ -25,7 +25,7 @@ export class RegistrarUnaTarea {
 
   buildFormulario() {
     this.formularioTarea = new FormGroup({
-      titulo: new FormControl('asdfasdfsad'),
+      titulo: new FormControl(''),
     });
   }
 
