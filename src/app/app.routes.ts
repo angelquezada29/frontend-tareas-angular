@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './home/home';
 
 export const routes: Routes = [
+    { path: '', redirectTo: '/home', pathMatch: 'full' },
     {
         path: 'tareas/registrar-una-tarea',
         loadChildren: () => import('./registrar-una-tarea/registrar-una-tarea-module').then(m => m.RegistrarUnaTareaModule)

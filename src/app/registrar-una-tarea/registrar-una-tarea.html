@@ -1,1 +1,21 @@
-<p>registrar-una-tarea works!</p>
+<div class="container">
+    <!-- Content here -->
+    <p class="h3">Crear una tarea</p>
+
+    <form [formGroup]="formularioTarea" (ngSubmit)="guardarTarea()">
+
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label" >Titulo</label>
+            <input type="text" class="form-control" id="exampleFormControlInput1"
+                placeholder="Nombre del titulo de la tarea" formControlName="titulo">
+        </div>
+        <div class="mb-3">
+            <label for="exampleFormControlTextarea1" class="form-label">Observaciones - no esta</label>
+            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" [disabled]="true"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary" (click)="restablecerFormulario()">Restablecer</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelarTarea()">Cancelar</button>
+    </form>
+</div>
